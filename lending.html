@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Мета-теги для корректного отображения на мобильных устройствах -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>natella_crochet — Handmade Crochet Artist from Belarus</title>
+
+    <!-- Подключение шрифта Italianno из Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+           CSS CUSTOM PROPERTIES (переменные)
+           ============================================ */
+        :root {
+            /* Цветовая палитра */
+            --bg-color: #f2f2f2;           /* Светло-серый фон */
+            --text-color: #0d1b3e;         /* Тёмно-синий текст */
+            --link-color: #00a843;         /* Контрастный зелёный для ссылок */
+            --link-hover: #007a30;         /* Зелёный при наведении */
+            --card-bg: #ffffff;            /* Белый фон карточек */
+            --shadow: rgba(13, 27, 62, 0.1); /* Тень */
+
+            /* Типографика */
+            --font-family: 'Italianno', cursive;
+            --font-size-base: 16px;
+
+            /* Отступы */
+            --section-padding: 60px 20px;
+            --container-max: 1200px;
+        }
+
+        /* ============================================
+           СБРОС СТИЛЕЙ И БАЗОВЫЕ СТИЛИ
+           Mobile-first подход: базовые стили для мобильных
+           ============================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Плавная прокрутка к якорям */
+            font-size: var(--font-size-base);
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden; /* Предотвращаем горизонтальный скролл */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Все ссылки зелёные и контрастные */
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover,
+        a:focus {
+            color: var(--link-hover);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ============================================
+           КОНТЕЙНЕР — ограничивает ширину контента
+           ============================================ */
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ============================================
+           HERO СЕКЦИЯ — главный экран
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px 60px;
+            position: relative;
+        }
+
+        .hero__avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--link-color);
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px var(--shadow);
+        }
+
+        .hero__title {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        .hero__subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            opacity: 0.85;
+        }
+
+        .hero__text {
+            font-size: 1.4rem;
+            max-width: 600px;
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        /* Кнопка доната — главный CTA */
+        .donate-btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: var(--link-color);
+            color: #ffffff;
+            font-family: var(--font-family);
+            font-size: 1.8rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(0, 168, 67, 0.3);
+        }
+
+        .donate-btn:hover,
+        .donate-btn:focus {
+            background-color: var(--link-hover);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 168, 67, 0.4);
+        }
+
+        /* ============================================
+           НАВИГАЦИЯ — фиксированная панель
+           ============================================ */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-color);
+            border-bottom: 1px solid rgba(13, 27, 62, 0.1);
+            padding: 12px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav__inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: relative; /* Для позиционирования бургер-кнопки */
+            padding: 8px 0;
+        }
+
+        .nav__logo {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            font-weight: normal;
+        }
+
+        /* Бургер-меню для мобильных */
+        .nav__toggle {
+            display: block;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .nav__toggle span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 4px 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* Меню навигации */
+        .nav__menu {
+            list-style: none;
+            display: none; /* Скрыто на мобильных по умолчанию */
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .nav__menu.active {
+            display: flex; /* Показывается при клике на бургер */
+        }
+
+        .nav__link {
+            font-size: 1.4rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav__link:hover {
+            background-color: rgba(0, 168, 67, 0.1);
+        }
+
+        /* ============================================
+           СЕКЦИИ — общий стиль
+           ============================================ */
+        .section {
+            padding: var(--section-padding);
+        }
+
+        .section__title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .section__subtitle {
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============================================
+           КАРУСЕЛЬ — для секций "Выставки" и "Отзывы"
+           ============================================ */
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .carousel__track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel__slide {
+            min-width: 100%;
+            padding: 0 4px;
+            box-sizing: border-box; /* Padding не увеличивает ширину */
+        }
+
+        .carousel__slide img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        /* Кнопки управления каруселью */
+        .carousel__btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .carousel__btn:hover {
+            background-color: var(--link-color);
+            color: #ffffff;
+        }
+
+        .carousel__btn--prev {
+            left: 12px;
+        }
+
+        .carousel__btn--next {
+            right: 12px;
+        }
+
+        /* Индикаторы карусели (точки) */
+        .carousel__dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .carousel__dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(13, 27, 62, 0.2);
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .carousel__dot.active {
+            background-color: var(--link-color);
+        }
+
+        /* ============================================
+           ДОНАТ СЕКЦИЯ
+           ============================================ */
+        .donate-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 168, 67, 0.05), rgba(13, 27, 62, 0.05));
+            border-radius: 16px;
+            padding: 40px 20px;
+            margin: 20px auto;
+            max-width: 700px;
+        }
+
+        .donate-section__icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .donate-section__text {
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+            line-height: 1.8;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============================================
+           ГАЛЕРЕЯ "МОИ РАБОТЫ"
+           ============================================ */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr; /* Одна колонка на мобильных */
+            gap: 16px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery__item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery__item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery__item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        /* ============================================
+           КОНТАКТЫ
+           ============================================ */
+        .contacts {
+            text-align: center;
+        }
+
+        .contacts__links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .contacts__link {
+            font-size: 1.6rem;
+            padding: 12px 32px;
+            border: 2px solid var(--link-color);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .contacts__link:hover {
+            background-color: var(--link-color);
+            color: #ffffff;
+        }
+
+        /* ============================================
+           ФУТЕР
+           ============================================ */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 1.2rem;
+            opacity: 0.6;
+            border-top: 1px solid rgba(13, 27, 62, 0.1);
+        }
+
+        /* ============================================
+           МЕДИА-ЗАПРОСЫ — АДАПТИВНОСТЬ
+           Mobile-first: базовые стили для мобильных,
+           затем расширяем для больших экранов
+           ============================================ */
+
+        /* Планшеты — от 768px */
+        @media (min-width: 768px) {
+            .hero__title {
+                font-size: 4rem;
+            }
+
+            .hero__subtitle {
+                font-size: 2.2rem;
+            }
+
+            .hero__text {
+                font-size: 1.6rem;
+            }
+
+            .hero__avatar {
+                width: 180px;
+                height: 180px;
+            }
+
+            /* Навигация — горизонтальное меню */
+            .nav__inner {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .nav__toggle {
+                display: none; /* Скрываем бургер на планшетах */
+            }
+
+            .nav__menu {
+                display: flex; /* Показываем меню всегда */
+                flex-direction: row;
+                width: auto;
+            }
+
+            /* Карусель — увеличенная высота */
+            .carousel__slide img {
+                height: 400px;
+            }
+
+            /* Галерея — 2 колонки */
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery__item img {
+                height: 300px;
+            }
+
+            /* Контакты — в строку */
+            .contacts__links {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .section__title {
+                font-size: 3rem;
+            }
+        }
+
+        /* Десктоп — от 1280px */
+        @media (min-width: 1280px) {
+            :root {
+                --section-padding: 80px 40px;
+            }
+
+            .hero__title {
+                font-size: 5rem;
+            }
+
+            .hero__subtitle {
+                font-size: 2.5rem;
+            }
+
+            .hero__avatar {
+                width: 200px;
+                height: 200px;
+            }
+
+            /* Карусель — ещё больше */
+            .carousel__slide img {
+                height: 500px;
+            }
+
+            /* Галерея — 3 колонки */
+            .gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .section__title {
+                font-size: 3.5rem;
+            }
+
+            .donate-section {
+                padding: 60px 40px;
+            }
+        }
+
+        /* ============================================
+           АНИМАЦИИ
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Утилита для скрытия visually-hidden элементов (доступность) */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HERO СЕКЦИЯ — Приветствие и главный призыв к действию
+         ============================================ -->
+    <section class="hero" id="hero">
+        <!-- Аватар/фото мастера (замените src на ваше фото) -->
+        <img
+            src="https://image.qwenlm.ai/generated-images/20afa3db-e22c-4d98-a53a-58ad622101b3/_result.png"
+            alt="natella_crochet — handmade crochet artist"
+            class="hero__avatar"
+        >
+        <h1 class="hero__title">natella_crochet</h1>
+        <p class="hero__subtitle">Creative Crochet Artist from Belarus</p>
+        <p class="hero__text">
+            Hello! I'm Natella — a passionate crochet artist from Belarus.
+            Every stitch carries love and warmth. I create unique handmade pieces
+            that bring joy to people around the world.
+            If my work touches your heart, consider supporting me with the cost
+            of one cup of coffee — it helps me buy yarn and keep creating! ☕🧶
+        </p>
+        <!-- Главная кнопка — переход на Ko-fi для доната -->
+        <a href="https://ko-fi.com/natella_crochet" target="_blank" rel="noopener noreferrer" class="donate-btn">
+            ☕ Buy Me a Coffee
+        </a>
+    </section>
+
+    <!-- ============================================
+         НАВИГАЦИЯ — Фиксированная панель с ссылками на секции
+         ============================================ -->
+    <nav class="nav" id="nav">
+        <div class="container nav__inner">
+            <a href="#hero" class="nav__logo">natella_crochet</a>
+
+            <!-- Кнопка бургер-меню для мобильных устройств -->
+            <button class="nav__toggle" id="navToggle" aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Список навигационных ссылок -->
+            <ul class="nav__menu" id="navMenu">
+                <li><a href="#exhibitions" class="nav__link">Exhibitions</a></li>
+                <li><a href="#donate" class="nav__link">Donate</a></li>
+                <li><a href="#works" class="nav__link">My Works</a></li>
+                <li><a href="#reviews" class="nav__link">Reviews</a></li>
+                <li><a href="#donate2" class="nav__link">Support</a></li>
+                <li><a href="#contacts" class="nav__link">Contacts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         СЕКЦИЯ "ВЫСТАВКИ" — Карусель с 10 фотографиями
+         ============================================ -->
+    <section class="section" id="exhibitions">
+        <div class="container">
+            <h2 class="section__title">Exhibitions</h2>
+            <p class="section__subtitle">
+                My crochet art has been showcased at exhibitions and craft fairs,
+                where people discover the beauty of handmade textile art.
+            </p>
+
+            <!-- Карусель выставок -->
+            <div class="carousel" id="exhibitionsCarousel">
+                <div class="carousel__track" id="exhibitionsTrack">
+                    <!--
+                        Слайды карусели.
+                        ЗАМЕНИТЕ src на реальные фото с вашего Instagram!
+                        Сейчас используются сгенерированные placeholder-изображения.
+                    -->
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/d1903c37-5aef-4ae4-8be2-369e0549c894/_result.png" alt="Exhibition photo 1">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/20afa3db-e22c-4d98-a53a-58ad622101b3/_result.png" alt="Exhibition photo 2">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/38dd0501-0940-47e2-a6b4-ae2e5afb1240/_result.png" alt="Exhibition photo 3">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/6af3bde8-2239-4dd6-be98-c841f434925b/_result.png" alt="Exhibition photo 4">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/d1903c37-5aef-4ae4-8be2-369e0549c894/_result.png" alt="Exhibition photo 5">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/38dd0501-0940-47e2-a6b4-ae2e5afb1240/_result.png" alt="Exhibition photo 6">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/20afa3db-e22c-4d98-a53a-58ad622101b3/_result.png" alt="Exhibition photo 7">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/6af3bde8-2239-4dd6-be98-c841f434925b/_result.png" alt="Exhibition photo 8">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/d1903c37-5aef-4ae4-8be2-369e0549c894/_result.png" alt="Exhibition photo 9">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/38dd0501-0940-47e2-a6b4-ae2e5afb1240/_result.png" alt="Exhibition photo 10">
+                    </div>
+                </div>
+
+                <!-- Кнопки навигации карусели -->
+                <button class="carousel__btn carousel__btn--prev" id="exhPrev" aria-label="Previous slide">&#10094;</button>
+                <button class="carousel__btn carousel__btn--next" id="exhNext" aria-label="Next slide">&#10095;</button>
+            </div>
+
+            <!-- Точки-индикаторы текущего слайда -->
+            <div class="carousel__dots" id="exhDots"></div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         СЕКЦИЯ "ДОНАТ" — Призыв поддержать мастера
+         ============================================ -->
+    <section class="section" id="donate">
+        <div class="container">
+            <h2 class="section__title">Support My Craft</h2>
+            <div class="donate-section">
+                <div class="donate-section__icon">🧶☕</div>
+                <p class="donate-section__text">
+                    I crochet every single day — it's not just a hobby, it's my life.
+                    The yarn becomes an extension of my hands, and each piece tells a story.
+                    Your support, even the cost of one cup of coffee, helps me buy new yarn
+                    and continue creating beautiful handmade pieces. Thank you from the bottom of my heart! 💛
+                </p>
+                <a href="https://ko-fi.com/natella_crochet" target="_blank" rel="noopener noreferrer" class="donate-btn">
+                    ☕ Donate on Ko-fi
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         СЕКЦИЯ "МОИ РАБОТЫ" — Галерея популярных работ
+         ============================================ -->
+    <section class="section" id="works">
+        <div class="container">
+            <h2 class="section__title">My Works</h2>
+            <p class="section__subtitle">
+                Each piece is crafted with love using premium yarn.
+                From adorable amigurumi to delicate decorations —
+                here are some of my most beloved creations.
+            </p>
+
+            <!-- Сетка галереи (1 колонка на мобильных, 2 на планшетах, 3 на десктопе) -->
+            <div class="gallery">
+                <!--
+                    ЗАМЕНИТЕ src на реальные фото ваших работ с Instagram!
+                    Сейчас используются placeholder-изображения.
+                -->
+                <div class="gallery__item">
+                    <img src="https://image.qwenlm.ai/generated-images/20afa3db-e22c-4d98-a53a-58ad622101b3/_result.png" alt="Crochet amigurumi collection">
+                </div>
+                <div class="gallery__item">
+                    <img src="https://image.qwenlm.ai/generated-images/38dd0501-0940-47e2-a6b4-ae2e5afb1240/_result.png" alt="Crochet flowers bouquet">
+                </div>
+                <div class="gallery__item">
+                    <img src="https://image.qwenlm.ai/generated-images/6af3bde8-2239-4dd6-be98-c841f434925b/_result.png" alt="Crochet items collection">
+                </div>
+                <div class="gallery__item">
+                    <img src="https://image.qwenlm.ai/generated-images/d1903c37-5aef-4ae4-8be2-369e0549c894/_result.png" alt="Crochet exhibition piece">
+                </div>
+                <div class="gallery__item">
+                    <img src="https://image.qwenlm.ai/generated-images/20afa3db-e22c-4d98-a53a-58ad622101b3/_result.png" alt="Handmade crochet toys">
+                </div>
+                <div class="gallery__item">
+                    <img src="https://image.qwenlm.ai/generated-images/38dd0501-0940-47e2-a6b4-ae2e5afb1240/_result.png" alt="Crochet art details">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         СЕКЦИЯ "ОТЗЫВЫ" — Карусель с 10 фото отзывов
+         ============================================ -->
+    <section class="section" id="reviews">
+        <div class="container">
+            <h2 class="section__title">Reviews & Feedback</h2>
+            <p class="section__subtitle">
+                Kind words from happy customers warm my heart.
+                Their smiles and gratitude inspire me to create even more!
+            </p>
+
+            <!-- Карусель отзывов -->
+            <div class="carousel" id="reviewsCarousel">
+                <div class="carousel__track" id="reviewsTrack">
+                    <!--
+                        ЗАМЕНИТЕ src на реальные скриншоты отзывов с вашего Instagram!
+                        Сейчас используются placeholder-изображения.
+                    -->
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/1cbccafc-3f05-4726-a6bf-2f99dc4991ec/_result.png" alt="Customer review 1">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/1cbccafc-3f05-4726-a6bf-2f99dc4991ec/_result.png" alt="Customer review 2">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/1cbccafc-3f05-4726-a6bf-2f99dc4991ec/_result.png" alt="Customer review 3">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/1cbccafc-3f05-4726-a6bf-2f99dc4991ec/_result.png" alt="Customer review 4">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/1cbccafc-3f05-4726-a6bf-2f99dc4991ec/_result.png" alt="Customer review 5">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/1cbccafc-3f05-4726-a6bf-2f99dc4991ec/_result.png" alt="Customer review 6">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/1cbccafc-3f05-4726-a6bf-2f99dc4991ec/_result.png" alt="Customer review 7">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/1cbccafc-3f05-4726-a6bf-2f99dc4991ec/_result.png" alt="Customer review 8">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/1cbccafc-3f05-4726-a6bf-2f99dc4991ec/_result.png" alt="Customer review 9">
+                    </div>
+                    <div class="carousel__slide">
+                        <img src="https://image.qwenlm.ai/generated-images/1cbccafc-3f05-4726-a6bf-2f99dc4991ec/_result.png" alt="Customer review 10">
+                    </div>
+                </div>
+
+                <!-- Кнопки навигации карусели -->
+                <button class="carousel__btn carousel__btn--prev" id="revPrev" aria-label="Previous slide">&#10094;</button>
+                <button class="carousel__btn carousel__btn--next" id="revNext" aria-label="Next slide">&#10095;</button>
+            </div>
+
+            <!-- Точки-индикаторы -->
+            <div class="carousel__dots" id="revDots"></div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ВТОРАЯ СЕКЦИЯ "ДОНАТ" — Повторный призыв к действию
+         ============================================ -->
+    <section class="section" id="donate2">
+        <div class="container">
+            <h2 class="section__title">Every Coffee Counts!</h2>
+            <div class="donate-section">
+                <div class="donate-section__icon">💝🧶</div>
+                <p class="donate-section__text">
+                    Your support means the world to me! Every donation, no matter how small,
+                    goes directly towards buying quality yarn and tools.
+                    Together we can keep the art of crochet alive and spreading joy.
+                    Thank you for believing in handmade! 🌟
+                </p>
+                <a href="https://ko-fi.com/natella_crochet" target="_blank" rel="noopener noreferrer" class="donate-btn">
+                    ☕ Support on Ko-fi
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         СЕКЦИЯ "КОНТАКТЫ" — Ссылки на соцсети и донат
+         ============================================ -->
+    <section class="section contacts" id="contacts">
+        <div class="container">
+            <h2 class="section__title">Get in Touch</h2>
+            <p class="section__subtitle">
+                Follow my journey on Instagram or support me on Ko-fi.
+                I'd love to connect with you!
+            </p>
+
+            <div class="contacts__links">
+                <!-- Ссылка на Instagram -->
+                <a href="https://www.instagram.com/natella_crochet" target="_blank" rel="noopener noreferrer" class="contacts__link">
+                    📸 Instagram
+                </a>
+                <!-- Ссылка на Ko-fi для донатов -->
+                <a href="https://ko-fi.com/natella_crochet" target="_blank" rel="noopener noreferrer" class="contacts__link">
+                    ☕ Ko-fi
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ФУТЕР
+         ============================================ -->
+    <footer class="footer">
+        <p>&copy; 2024 natella_crochet. Made with 🧶 and love in Belarus.</p>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT — Интерактивность без внешних библиотек
+         ============================================ -->
+    <script>
+        /* ============================================
+           МОБИЛЬНОЕ МЕНЮ (бургер)
+           Переключение видимости навигации на мобильных
+           ============================================ */
+        (function() {
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+
+                // Анимация бургер-иконки (крестик/меню)
+                const spans = navToggle.querySelectorAll('span');
+                if (navMenu.classList.contains('active')) {
+                    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+                } else {
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                }
+            });
+
+            // Закрытие меню при клике на ссылку
+            const navLinks = navMenu.querySelectorAll('.nav__link');
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                    const spans = navToggle.querySelectorAll('span');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                });
+            });
+        })();
+
+        /* ============================================
+           КАРУСЕЛЬ — универсальная функция
+           Создаёт карусель с кнопками prev/next и точками
+           ============================================ */
+        function createCarousel(trackId, prevBtnId, nextBtnId, dotsContainerId) {
+            const track = document.getElementById(trackId);
+            const prevBtn = document.getElementById(prevBtnId);
+            const nextBtn = document.getElementById(nextBtnId);
+            const dotsContainer = document.getElementById(dotsContainerId);
+
+            // Получаем все слайды внутри трека
+            const slides = track.querySelectorAll('.carousel__slide');
+            const totalSlides = slides.length;
+            let currentSlide = 0;
+
+            // Создаём точки-индикаторы для каждого слайда
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.classList.add('carousel__dot');
+                dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', function() {
+                    goToSlide(i);
+                });
+                dotsContainer.appendChild(dot);
+            }
+
+            const dots = dotsContainer.querySelectorAll('.carousel__dot');
+
+            /* Переход к конкретному слайду */
+            function goToSlide(index) {
+                currentSlide = index;
+                // Сдвигаем трек с помощью CSS transform
+                track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+
+                // Обновляем активную точку
+                dots.forEach(function(dot, i) {
+                    dot.classList.toggle('active', i === currentSlide);
+                });
+            }
+
+            /* Переход к следующему слайду (циклически) */
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                goToSlide(currentSlide);
+            }
+
+            /* Переход к предыдущему слайду (циклически) */
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                goToSlide(currentSlide);
+            }
+
+            // Обработчики кнопок
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            // Автоматическая прокрутка каждые 4 секунды
+            let autoPlay = setInterval(nextSlide, 4000);
+
+            // Останавливаем автопрокрутку при наведении на карусель
+            const carousel = track.closest('.carousel');
+            carousel.addEventListener('mouseenter', function() {
+                clearInterval(autoPlay);
+            });
+            carousel.addEventListener('mouseleave', function() {
+                autoPlay = setInterval(nextSlide, 4000);
+            });
+
+            // Поддержка свайпов на сенсорных экранах
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            carousel.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            carousel.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, { passive: true });
+
+            /* Обработка свайпа — определяем направление */
+            function handleSwipe() {
+                const swipeThreshold = 50; // Минимальная дистанция для свайпа
+                const diff = touchStartX - touchEndX;
+                if (diff > swipeThreshold) {
+                    nextSlide(); // Свайп влево — следующий слайд
+                } else if (diff < -swipeThreshold) {
+                    prevSlide(); // Свайп вправо — предыдущий слайд
+                }
+            }
+        }
+
+        /* Инициализация обеих каруселей */
+        createCarousel('exhibitionsTrack', 'exhPrev', 'exhNext', 'exhDots');
+        createCarousel('reviewsTrack', 'revPrev', 'revNext', 'revDots');
+
+        /* ============================================
+           АНИМАЦИЯ ПОЯВЛЕНИЯ СЕКЦИЙ ПРИ СКРОЛЛЕ
+           Использует Intersection Observer API
+           ============================================ */
+        (function() {
+            const sections = document.querySelectorAll('.section');
+
+            // Наблюдатель за появлением элементов в области видимости
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1, // Срабатывает когда 10% элемента видно
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Применяем начальные стили и подключаем наблюдатель
+            sections.forEach(function(section) {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+        })();
+    </script>
+</body>
+</html>
